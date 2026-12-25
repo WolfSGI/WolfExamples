@@ -1,4 +1,6 @@
 import pytest
+from kettu.exceptions import HTTPError
+from transaction import Transaction
 from webtest.app import TestRequest as EnvironBuilder
 from wolf.app.request import Request
 from wolf.app.response import Response
@@ -101,21 +103,32 @@ def read(request):
     return request.get(Connection).root().get("key")
 
 
-@pytest.mark.parametrize("status, saved", ((200, "value"), (400, None)))
-def test_transaction(call, status, saved):
+@pytest.mark.parametrize("status", (200, 400))
+def test_transaction(call, status):
     def write(request):
         request.get(Connection).root()["key"] = "value"
         return Response(status)
 
     assert call(write).status == status
-    assert call(read) == saved
+    assert call(read) == "value"
 
 
-def test_transaction_error(call):
+def test_doomed_transaction(call):
     def write(request):
         request.get(Connection).root()["key"] = "value"
-        raise RuntimeError("A mistake.")
+        request.get(Transaction).doom()
+        return Response(200)
 
-    with pytest.raises(RuntimeError):
+    assert call(write).status == 200
+    assert call(read) is None
+
+
+@pytest.mark.parametrize("error", (RuntimeError("A mistake."), HTTPError(400)))
+def test_transaction_error(call, error):
+    def write(request):
+        request.get(Connection).root()["key"] = "value"
+        raise error
+
+    with pytest.raises(type(error)):
         call(write)
     assert call(read) is None

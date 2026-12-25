@@ -16,14 +16,14 @@ logger = structlog.get_logger("wolf.examples.zodb_async")
 
 @dataclass(kw_only=True)
 class TransactionMiddleware:
+    """Commit what the view did, whatever the status of its response.
+
+    An error aborts it, a `HTTPError` included. So does `Transaction.doom`.
+    """
 
     factory: t.Callable[[], TransactionManager] = (
         lambda: TransactionManager(explicit=True)
     )
-
-    def install(self, application):
-        application.services.register_factory(
-            TransactionManager, self.factory)
 
     def __call__(self, handler):
         @wraps(handler)
@@ -37,11 +37,6 @@ class TransactionMiddleware:
                 response = handler(request, *args, **kwargs)
                 if txn.isDoomed():
                     logger.info('Aborted: transaction is doomed.')
-                    txn.abort()
-                elif (isinstance(response, Response)
-                      and response.status >= 400):
-                    logger.info(
-                        f'Aborted: response has code {response.status}')
                     txn.abort()
                 else:
                     txn.commit()
