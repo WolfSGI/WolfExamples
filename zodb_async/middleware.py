@@ -16,9 +16,12 @@ logger = structlog.get_logger("wolf.examples.zodb_async")
 
 @dataclass(kw_only=True)
 class TransactionMiddleware:
-    """Commit what the view did, whatever the status of its response.
+    """Commit the transaction of the view, whatever the status of its response.
 
-    An error aborts it, a `HTTPError` included. So does `Transaction.doom`.
+    It is that of the `transaction` module, not a SQL one. An error aborts it,
+    a `HTTPError` included. So does `Transaction.doom`.
+
+    This is done here, before the services are closed: not in `Phase.COMMIT`.
     """
 
     factory: t.Callable[[], TransactionManager] = (
