@@ -4,6 +4,7 @@ import deform
 from wolf.abc.resolvers.routing import Router
 from wolf.app.services.flash import SessionMessages
 from wolf.app.request import Request
+from wolf.app.response import Response
 from wolf_form import Form, trigger
 from sqlmodel import Session, exists, select
 from .models import Person
@@ -68,4 +69,4 @@ class Register(Form):
 
         flash = request.get(SessionMessages)
         flash.add('Account created.', type="info")
-        return request.response_cls.redirect(request.application_uri)
+        return Response.redirect(request.application_uri)

@@ -25,7 +25,7 @@ class GraphQLView(
         return None
 
     def get_sub_response(self, request: Request) -> Response:
-        return request.response_cls(200)
+        return Response(200)
 
     def create_response(
         self,
@@ -41,7 +41,7 @@ class GraphQLView(
         try:
             return self.run(request=request)
         except HTTPException as exc:
-            return request.response_cls(
+            return Response(
                 exc.status_code,
                 body=exc.reason,
                 headers={"Content-Type": "text/plain"}

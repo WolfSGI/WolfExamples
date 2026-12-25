@@ -9,6 +9,7 @@ from wolf.abc.resolvers.traject import ViewRegistry
 from wolf.app import Application
 from wolf.app.decorators import ondemand
 from wolf.app.render import html, renderer
+from wolf.app.response import Response
 from wolf_form import Form, trigger
 
 from .models import Folder, Document
@@ -61,7 +62,7 @@ class CreateFolder(Form):
                 **appstruct
             )
         )
-        return request.response_cls.redirect(request.application_uri)
+        return Response.redirect(request.application_uri)
 
 
 @colander.deferred
@@ -95,7 +96,7 @@ class CreateDocument(Form):
                 folder_id=context.id
             )
         )
-        return request.response_cls.redirect(request.application_uri)
+        return Response.redirect(request.application_uri)
 
 
 @registry.register(Document, '/edit', name="edit")
@@ -115,7 +116,7 @@ class EditDocument(Form):
         form = self.get_form(request, context=context)
         appstruct = form.validate(data)
         context.content = appstruct
-        return request.response_cls.redirect(
+        return Response.redirect(
             request.url_for(context, 'view'))
 
 

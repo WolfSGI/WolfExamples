@@ -7,6 +7,7 @@ from wolf.app.render import html, json, renderer
 from wolf.app.services.post import Mailman
 from wolf.app import Application
 from wolf.app.request import Request
+from wolf.app.response import Response
 
 
 class ContentTypeMatcher(Matcher):
@@ -72,7 +73,7 @@ def some_pipe(handler):
     def some_filter(request):
         query = request.get(Query)
         if query.get('die'):
-            return request.response_cls.html('ouch, I died')
+            return Response.html('ouch, I died')
         return handler(request)
     return some_filter
 

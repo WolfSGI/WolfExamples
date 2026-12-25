@@ -3,6 +3,7 @@ import deform
 from authsources.authenticator import Authenticator
 from wolf.abc.resolvers.routing import Router
 from wolf.app.services.flash import SessionMessages
+from wolf.app.response import Response
 from wolf_form import Form, trigger
 
 
@@ -40,7 +41,7 @@ class Login(Form):
         if user is not None:
             authenticator.remember(request, source_id, user)
             flash.add('Logged in.', type="success")
-            return request.response_cls.redirect(request.application_uri)
+            return Response.redirect(request.application_uri)
 
         # Login failed.
         flash.add('Login failed.', type="danger")
@@ -53,4 +54,4 @@ def logout(request):
     authenticator.forget(request)
     flash = request.get(SessionMessages)
     flash.add('Logged out.', type="warning")
-    return request.response_cls.redirect(request.application_uri)
+    return Response.redirect(request.application_uri)

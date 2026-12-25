@@ -5,6 +5,7 @@ from wolf.abc.resolvers import Params
 from wolf.abc.resolvers.routing import Router
 from wolf.app.render import html, renderer
 from wolf.app.services.flash import SessionMessages
+from wolf.app.response import Response
 from wolf_form import Form, trigger
 from .models import Folder
 
@@ -37,7 +38,7 @@ class CreateFolder(Form):
 
         flash = request.get(SessionMessages)
         flash.add('Folder created.', type="info")
-        return request.response_cls.redirect(request.application_uri)
+        return Response.redirect(request.application_uri)
 
 
 @routes.register('/folders/{folder_id}', name="folder_view")
