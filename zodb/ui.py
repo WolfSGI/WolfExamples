@@ -6,7 +6,7 @@ from authsources.identity import User
 from wolf.app.services.flash import SessionMessages
 from wolf.rendering.ui import SlotRegistry, LayoutRegistry, SubSlotRegistry
 from wolf.app.decorators import ondemand
-from wolf.abc.resolvers import Located
+from wolf.resolvers import Located
 from . import models
 
 

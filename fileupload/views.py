@@ -3,8 +3,8 @@ import orjson
 from collections import defaultdict
 from html_resources.library import Library
 from html_resources.resources import JSResource, CSSResource
-from wolf.abc.resolvers import Params
-from wolf.abc.resolvers.routing import Router, APIView
+from wolf.resolvers import Params
+from wolf.resolvers.routing import Router, APIView
 from wolf.app import Application
 from wolf.app.render import html, json, renderer
 from wolf.app.request import Request

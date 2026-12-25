@@ -1,7 +1,7 @@
 import colander
 import deform
 
-from wolf.abc.resolvers.routing import Router
+from wolf.resolvers.routing import Router
 from wolf.app.services.flash import SessionMessages
 from wolf.app.request import Request
 from wolf.app.response import Response

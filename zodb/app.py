@@ -3,10 +3,10 @@ import pathlib
 from authsources.sources.mapping import DictSource, Login, Fetch
 from html_resources.resources import JSResource, CSSResource
 from html_resources.store import Filestore, Repository
-from wolf.abc.resolvers.traversing import PublicationRoot
+from wolf.resolvers.traversing import PublicationRoot
 from wolf.app import Application
 from wolf.app.middlewares import HTTPSession, NoAnonymous
-from wolf.app.resolvers import TraversingResolver
+from wolf.resolvers.traversing import TraversingResolver
 from wolf.app.services.auth import SessionAuthenticator
 from wolf.app.services.flash import Flash
 from wolf.app.services.resources import ResourceManager

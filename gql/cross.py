@@ -1,5 +1,5 @@
 from cross_web.request._base import FormData, SyncHTTPRequestAdapter
-from wolf.abc.resolvers import Params
+from wolf.resolvers import Params
 
 
 class WolfHTTPRequestAdapter(SyncHTTPRequestAdapter):

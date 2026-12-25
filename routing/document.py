@@ -2,8 +2,8 @@ import deform
 import jsonschema_colander.types
 from sqlmodel import Session
 from authsources.identity import User
-from wolf.abc.resolvers import Params
-from wolf.abc.resolvers.routing import Router
+from wolf.resolvers import Params
+from wolf.resolvers.routing import Router
 from wolf.app.render import html, renderer
 from wolf.app.services.flash import SessionMessages
 from wolf.app.response import Response

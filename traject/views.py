@@ -5,7 +5,7 @@ import jsonschema_colander.types
 from autorouting import matchers
 from hamcrest import equal_to
 from sqlmodel import Session as SQLSession, select
-from wolf.abc.resolvers.traject import ViewRegistry
+from wolf.resolvers.traject import ViewRegistry
 from wolf.app import Application
 from wolf.app.decorators import ondemand
 from wolf.app.render import html, renderer

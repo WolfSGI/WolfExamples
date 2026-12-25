@@ -1,7 +1,7 @@
 from autorouting.matchers import Matcher
 from kettu.headers import Query
 from authsources.identity import User
-from wolf.abc.resolvers.routing import Router
+from wolf.resolvers.routing import Router
 from wolf.app.decorators import ondemand
 from wolf.app.render import html, json, renderer
 from wolf.app.services.post import Mailman

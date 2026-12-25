@@ -1,5 +1,5 @@
 from strawberry import Schema
-from wolf.abc.resolvers.routing import Router
+from wolf.resolvers.routing import Router
 from wolf.app import Request, Response
 from .meta import GraphQLView
 from .definitions import (

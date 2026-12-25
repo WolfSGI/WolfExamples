@@ -1,6 +1,6 @@
 import pathlib
 from time import sleep
-from wolf.app.resolvers import RouteResolver
+from wolf.resolvers.routing import RouteResolver
 from wolf.app import Application
 from ZODB.FileStorage import FileStorage
 from ZODB import Connection, DB

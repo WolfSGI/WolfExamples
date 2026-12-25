@@ -1,7 +1,7 @@
 import pathlib
 import structlog
 from wolf.app import Application
-from wolf.app.resolvers import RouteResolver
+from wolf.resolvers.routing import RouteResolver
 from wolf.app.services.resources import ResourceManager
 from html_resources.store import Repository
 from .views import router, library

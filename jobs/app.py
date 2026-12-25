@@ -1,7 +1,7 @@
 import os
 import structlog
 from wolf.app import Application
-from wolf.app.resolvers import RouteResolver
+from wolf.resolvers.routing import RouteResolver
 
 from .queue import JobQueue, queue_unavailable
 from .views import router

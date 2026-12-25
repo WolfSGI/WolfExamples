@@ -1,7 +1,7 @@
 import pathlib
 import structlog
 from wolf.app import Application
-from wolf.app.resolvers import RouteResolver
+from wolf.resolvers.routing import RouteResolver
 from wolf_sql import SQLDatabase
 from .views import router
 from .models import sql_registry

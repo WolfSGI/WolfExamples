@@ -2,7 +2,7 @@ from collections.abc import Iterable
 from persistent import Persistent
 from persistent.mapping import PersistentMapping
 from BTrees.OOBTree import TreeSet
-from wolf.abc.resolvers.consumers import base_consumers, BaseConsumer, NOT_FOUND
+from wolf.resolvers.consumers import base_consumers, BaseConsumer, NOT_FOUND
 
 
 class Permissions(set):

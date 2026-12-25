@@ -2,8 +2,8 @@ import colander
 import deform
 from authsources.authenticator import Authenticator
 from kettu.exceptions import HTTPError
-from wolf.abc.resolvers import Located
-from wolf.abc.resolvers.traject import ViewRegistry
+from wolf.resolvers import Located
+from wolf.resolvers.traject import ViewRegistry
 from wolf.app.render import html, renderer
 from wolf.app.services.flash import SessionMessages
 from wolf.app.response import Response

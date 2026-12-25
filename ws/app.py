@@ -1,7 +1,7 @@
 import pathlib
 import svcs
 import structlog
-from wolf.app.resolvers import RouteResolver
+from wolf.resolvers.routing import RouteResolver
 from wolf.app import Application
 from wolf.app.render import html
 from websockets.sync.server import serve

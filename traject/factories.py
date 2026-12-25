@@ -1,7 +1,7 @@
 from sqlmodel import Session as SQLSession, select
 from kettu.exceptions import HTTPError
-from wolf.abc.resolvers import Extra
-from wolf.abc.resolvers.traject import ContextRegistry
+from wolf.resolvers import Extra
+from wolf.resolvers.traject import ContextRegistry
 from wolf.app import Application
 from wolf.app.request import Request
 from .models import Folder, Document

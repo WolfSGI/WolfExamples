@@ -6,7 +6,7 @@ import structlog
 
 from wolf.app import Application
 from wolf.app.middlewares import HTTPSession, NoAnonymous
-from wolf.app.resolvers import RouteResolver
+from wolf.resolvers.routing import RouteResolver
 from wolf.app.services.auth import SessionAuthenticator
 from wolf.app.services.flash import Flash
 from wolf.app.services.post import PostOffice

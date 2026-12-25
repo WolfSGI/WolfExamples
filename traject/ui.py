@@ -1,6 +1,6 @@
 from typing import Any
 from collections import deque
-from wolf.abc.resolvers import Located
+from wolf.resolvers import Located
 from wolf.app.render import renderer
 from wolf.app.request import Request
 from wolf.app.services.flash import SessionMessages

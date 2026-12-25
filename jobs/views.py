@@ -3,8 +3,8 @@ from rq import Queue
 from rq.exceptions import NoSuchJobError
 from rq.job import JobStatus
 from kettu.exceptions import HTTPError
-from wolf.abc.resolvers import Params
-from wolf.abc.resolvers.routing import Router
+from wolf.resolvers import Params
+from wolf.resolvers.routing import Router
 from wolf.app.decorators import ondemand
 from wolf.app.render import html, renderer
 from wolf.app.request import Request

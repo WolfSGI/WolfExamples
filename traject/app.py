@@ -5,7 +5,7 @@ from html_resources.resources import JSResource, CSSResource
 from html_resources.store import Filestore, Repository
 from wolf.app import Application
 from wolf.app.middlewares import HTTPSession
-from wolf.app.resolvers import TrajectResolver
+from wolf.resolvers.traject import TrajectResolver
 from wolf.app.services.flash import Flash
 from wolf.app.services.post import PostOffice
 from wolf.app.services.resources import ResourceManager
