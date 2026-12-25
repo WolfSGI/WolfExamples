@@ -51,8 +51,11 @@ class Index(APIView):
                 "size": meta.get("size", 0),
                 "type": meta.get("content_type", "application/octet-stream"),
             })
+        # The names of the files come from the visitors: one with "</script>"
+        # would close the tag that holds this JSON.
+        existing = orjson.dumps(result).decode().replace("<", "\\u003c")
         return {
-            "existing_files_json": orjson.dumps(result).decode()
+            "existing_files_json": existing
         }
 
     def POST(self, request: Request):

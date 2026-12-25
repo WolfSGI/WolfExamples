@@ -56,6 +56,14 @@ def test_several_uploads(client):
     assert {file["name"] for file in files} == {"a.txt", "b.txt"}
 
 
+def test_file_name_is_not_html(client):
+    name = "</script><b>.txt"
+    upload(client, name=name)
+    assert "</script><b>" not in client.get("/").text
+    (file,) = existing_files(client)["filename"]
+    assert file["name"] == name
+
+
 def test_delete(client):
     kept, deleted = upload(client), upload(client)
     client.delete(f"/?ticket={deleted}", status=200)

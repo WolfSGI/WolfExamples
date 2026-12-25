@@ -1,3 +1,4 @@
+from html import escape
 from typing import Any
 from collections import deque
 from wolf.app.request import Request
@@ -83,4 +84,5 @@ def identity(who_am_i: User, *, context):
                 "Not logged in.</div>")
     permissions = gather_permissions(who_am_i, context)
     return ("<div class='container alert alert-info'>"
-            f"You are logged in as {who_am_i.id} ({', '.join(permissions)})</div>")
+            f"You are logged in as {escape(who_am_i.id)} "
+            f"({', '.join(permissions)})</div>")

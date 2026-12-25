@@ -1,3 +1,4 @@
+from html import escape
 import colander
 import deform
 from authsources.authenticator import Authenticator
@@ -34,7 +35,7 @@ def folder_index(request, *, context: object):
 @html(resources=[somejs])
 @renderer
 def doc_index(request, *, context: object):
-    return f"This is document {context.name}"
+    return f"This is document {escape(context.name)}"
 
 
 @views.register(object, '/fail', name="fail1")

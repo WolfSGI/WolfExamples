@@ -1,3 +1,4 @@
+from html import escape
 import colander
 import deform
 import jsonschema_colander.types
@@ -126,7 +127,7 @@ class EditDocument(Form):
 @html
 @renderer
 def schema2_document_index(request, *, context: Document):
-    return f"I use a schema2: {context.type}"
+    return f"I use a schema2: {escape(context.type)}"
 
 
 @registry.register(
@@ -135,4 +136,4 @@ def schema2_document_index(request, *, context: Document):
 @html
 @renderer
 def schema1_document_index(request, context: Document):
-    return f"I use a schema1: {context.type}"
+    return f"I use a schema1: {escape(context.type)}"

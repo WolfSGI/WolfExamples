@@ -1,3 +1,4 @@
+from html import escape
 from typing import Any
 from wolf.rendering.ui import SlotRegistry, LayoutRegistry, SubSlotRegistry
 from wolf.rendering import renderer
@@ -75,7 +76,7 @@ def identity(who_am_i: User):
         return ("<div class='container alert alert-secondary'>"
                 "Not logged in.</div>")
     return ("<div class='container alert alert-info'>"
-            f"You are logged in as {who_am_i.id}</div>")
+            f"You are logged in as {escape(str(who_am_i.id))}</div>")
 
 
 @slots.register({"view": Login}, name='sneaky')
