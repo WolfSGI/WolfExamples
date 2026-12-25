@@ -81,3 +81,17 @@ def test_failed_upload_is_not_stored(client, monkeypatch):
         ("filename", Upload("notes.txt", b"Some text.", "text/plain")),
     ], content_type="multipart/form-data", status=500)
     assert existing_files(client) == {}
+
+
+def test_failed_storage_is_an_error(client, monkeypatch):
+    from fileupload.storage import Storage
+
+    def fail(self, *args, **kwargs):
+        raise OSError("No space left.")
+
+    monkeypatch.setattr(Storage, "store", fail)
+    client.put("/", [
+        ("filename", "{}"),
+        ("filename", Upload("notes.txt", b"Some text.", "text/plain")),
+    ], content_type="multipart/form-data", status=500)
+    assert existing_files(client) == {}
