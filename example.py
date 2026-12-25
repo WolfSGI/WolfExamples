@@ -6,56 +6,56 @@ import threading
 @cli
 def routing(host: str="0.0.0.0", port: int=8000):
     from routing.app import app
-    app.events.lifecycle.on_init.send('startup')
+    app.events.lifecycle.on_init.send(app)
     serve(app, listen=f"{host}:{port}")
 
 
 @cli
 def traject(host: str="0.0.0.0", port: int=8000):
     from traject.app import app
-    app.events.lifecycle.on_init.send('startup')
+    app.events.lifecycle.on_init.send(app)
     serve(app, listen=f"{host}:{port}")
 
 
 @cli
 def zodb(host: str="0.0.0.0", port: int=8000):
     from zodb.app import app
-    app.events.lifecycle.on_init.send('startup')
+    app.events.lifecycle.on_init.send(app)
     serve(app, listen=f"{host}:{port}")
 
 
 @cli
 def zodb_async(host: str="0.0.0.0", port: int=8000):
     from zodb_async.app import app
-    app.events.lifecycle.on_init.send('startup')
+    app.events.lifecycle.on_init.send(app)
     serve(app, listen=f"{host}:{port}")
 
 
 @cli
 def graphql(host: str="0.0.0.0", port: int=8000):
     from gql.app import app
-    app.events.lifecycle.on_init.send('startup')
+    app.events.lifecycle.on_init.send(app)
     serve(app, listen=f"{host}:{port}")
 
 
 @cli
 def upload(host: str="0.0.0.0", port: int=8000):
     from fileupload.app import app
-    app.events.lifecycle.on_init.send('startup')
+    app.events.lifecycle.on_init.send(app)
     serve(app, listen=f"{host}:{port}")
 
 
 @cli
 def jobs(host: str="0.0.0.0", port: int=8000):
     from jobs.app import app
-    app.events.lifecycle.on_init.send('startup')
+    app.events.lifecycle.on_init.send(app)
     serve(app, listen=f"{host}:{port}")
 
 
 @cli
 def websockets(host: str="0.0.0.0", port: int=8000):
     from ws.app import app, websocket_runner
-    app.events.lifecycle.on_init.send('startup')
+    app.events.lifecycle.on_init.send(app)
     wst = threading.Thread(target=websocket_runner)
     wst.daemon = True
     wst.start()
@@ -82,7 +82,7 @@ def all(host: str="0.0.0.0", port: int=8000):
     })
 
     for subapp in app.values():
-        subapp.events.lifecycle.on_init.send('startup')
+        subapp.events.lifecycle.on_init.send(subapp)
 
     serve(app, listen=f"{host}:{port}")
 
