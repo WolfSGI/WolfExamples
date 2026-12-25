@@ -1,0 +1,121 @@
+import pytest
+from webtest.app import TestRequest as EnvironBuilder
+from wolf.app.request import Request
+from wolf.app.response import Response
+from ZODB import Connection
+
+
+EXAMPLE = ("zodb",)
+
+
+def login(client, password="test"):
+    form = client.get("/login").form
+    form["username"] = "christopher"
+    form["password"] = password
+    return form.submit("login")
+
+
+@pytest.fixture
+def user(client):
+    """The browser of someone who is logged in."""
+    login(client).follow()
+    return client
+
+
+@pytest.mark.parametrize("path", ("/", "/folder", "/folder/doc1", "/fail"))
+def test_anonymous_is_sent_to_the_login_page(client, path):
+    response = client.get(path, status=303)
+    assert response.location == "/login"
+    response.follow().mustcontain("Not logged in.")
+
+
+def test_login(client):
+    login(client, password="wrong").mustcontain(
+        "Login failed.", "Not logged in.")
+    login(client).follow().mustcontain(
+        "Logged in.", "You are logged in as christopher")
+
+
+def test_logout(user):
+    response = user.get("/logout", status=303)
+    assert response.location == "http://localhost"
+    assert user.get("/", status=303).location == "/login"
+
+
+def test_browse(user):
+    page = user.get("/")
+    page.mustcontain("Folder: Root")
+    page = page.click("^\\s*folder\\s*$")
+    page.mustcontain("Folder: folder")
+    page.click("doc1").mustcontain("This is document whatever")
+
+
+def test_local_permissions(user):
+    user.get("/chris_folder").mustcontain(
+        "You are logged in as christopher (local editor)")
+    user.get("/folder").mustcontain(no="local editor")
+
+
+def test_document_resources(user):
+    scripts = [
+        script["src"] for script in user.get("/folder/doc1").html.select(
+            "script") if script["src"].startswith("http://localhost/")]
+    assert [script.rsplit("/", 1)[1] for script in scripts] == [
+        "dep.js", "lib.js", "some.js"]
+    for script in scripts:
+        user.get(script, status=200)
+
+
+def test_static_files(client):
+    client.get("/static/misc/puppy.jpg", status=200)
+    # Only the images are published.
+    client.get("/static/misc/shouldntbefound.txt", status=404)
+
+
+def test_not_found(user):
+    user.get("/unknown", status=404)
+    user.get("/folder/unknown", status=404)
+
+
+def test_failures(user):
+    # The message of the exception is not for the client.
+    user.get("/fail", status=500).mustcontain(no="I am so failing")
+    user.get("/folder/fail2", status=400)
+    # The next request is not affected.
+    user.get("/folder", status=200)
+
+
+@pytest.fixture
+def call(client):
+    """Execute a function in a transaction, with the services."""
+    from zodb.middleware import TransactionMiddleware
+
+    def call(handler):
+        request = Request(EnvironBuilder.blank("/").environ)
+        with request(client.app.services):
+            return TransactionMiddleware()(handler)(request)
+    return call
+
+
+def read(request):
+    return request.get(Connection).root().get("key")
+
+
+@pytest.mark.parametrize("status, saved", ((200, "value"), (400, None)))
+def test_transaction(call, status, saved):
+    def write(request):
+        request.get(Connection).root()["key"] = "value"
+        return Response(status)
+
+    assert call(write).status == status
+    assert call(read) == saved
+
+
+def test_transaction_error(call):
+    def write(request):
+        request.get(Connection).root()["key"] = "value"
+        raise RuntimeError("A mistake.")
+
+    with pytest.raises(RuntimeError):
+        call(write)
+    assert call(read) is None
