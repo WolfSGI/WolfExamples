@@ -5,8 +5,7 @@ from wolf.abc.resolvers.routing import Router
 from wolf.app.services.flash import SessionMessages
 from wolf.app.request import Request
 from wolf_form import Form, trigger
-from sqlalchemy.sql import exists
-from sqlmodel import Session
+from sqlmodel import Session, exists, select
 from .models import Person
 
 
@@ -16,7 +15,7 @@ routes = Router()
 def UniqueEmail(node, value):
     request: Request = node.bindings['request']
     sqlsession = request.get(Session)
-    if sqlsession.query(exists().where(Person.email == value)).scalar():
+    if sqlsession.exec(select(exists().where(Person.email == value))).one():
         raise colander.Invalid(node, "Email already in use.")
 
 

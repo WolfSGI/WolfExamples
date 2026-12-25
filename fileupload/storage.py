@@ -69,7 +69,10 @@ class StorageService(Installable):
 
     def install(self, application):
         application.services.register_value(Storage, self.storage)
-        application.services.register_factory(Uploader, self.uploader)
+        # svcs hides the errors from the services by default: without the
+        # flag, the files would be stored even though the request failed.
+        application.services.register_factory(
+            Uploader, self.uploader, suppress_context_exit=False)
 
     @contextmanager
     def uploader(self) -> Iterator[Storage]:

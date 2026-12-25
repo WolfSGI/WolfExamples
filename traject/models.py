@@ -39,8 +39,7 @@ class Folder(Model, table=True):
 
 class Document(Model, table=True):
 
-    class Config:
-        arbitrary_types_allowed = True
+    model_config = {"arbitrary_types_allowed": True}
 
     id: int | None = Field(default=None, primary_key=True)
     title: str

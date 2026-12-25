@@ -1,5 +1,4 @@
 import json
-import pytest
 from svcs import Container
 from webtest import Upload
 
@@ -68,10 +67,6 @@ def test_submit(client):
     client.get("/").form.submit(status=303)
 
 
-@pytest.mark.xfail(strict=True, reason=(
-    "svcs hides the error from the `uploader` service, which stores the file: "
-    "it must be registered with `suppress_context_exit=False`."
-))
 def test_failed_upload_is_not_stored(client, monkeypatch):
     from fileupload.storage import Uploader
 
