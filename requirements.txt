@@ -3,6 +3,7 @@ colander
 http_session_file >= 0.3.1
 minicli
 pydantic
+pyhamcrest
 redis == 5.1.1
 rq
 sqlmodel
