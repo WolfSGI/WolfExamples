@@ -15,7 +15,7 @@ class ContentTypeMatcher(Matcher):
         self.values: tuple[str] = tuple(values)
 
     def matches(self, request: Request):
-        return request.accept.negotiate(self.values)
+        return request.headers.accept.negotiate(self.values)
 
 
 routes = Router()
