@@ -31,3 +31,12 @@ work on a copy: your databases and sessions are not altered.
   pytest tests/test_routing.py  # a single one
 
 Redis is not needed: the tests of `jobs` replace it with `fakeredis`.
+
+A last test uses a real Redis and a real worker, as the CI does. It is skipped
+unless you give it a Redis. The worker executes everything it finds in the
+`default` queue: use an empty Redis.
+
+.. code-block:: bash
+
+  docker run --rm -p 127.0.0.1:6379:6379 redis
+  TEST_REDIS_URL=redis://localhost:6379 pytest tests/test_jobs.py

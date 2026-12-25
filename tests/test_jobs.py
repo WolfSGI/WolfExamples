@@ -1,4 +1,9 @@
+import os
+import subprocess
+import sys
+import time
 import pytest
+from pathlib import Path
 from fakeredis import FakeRedis
 from redis import Redis
 from rq import Queue, SimpleWorker
@@ -100,3 +105,34 @@ def test_roll_dice(queue):
     dice = roll_dice(5)
     assert len(dice) == 5
     assert set(dice) <= {1, 2, 3, 4, 5, 6}
+
+
+@pytest.mark.skipif(
+    "TEST_REDIS_URL" not in os.environ,
+    reason="TEST_REDIS_URL is not set: no Redis to use."
+)
+def test_real_worker(examples, tmp_path, monkeypatch):
+    """The commands of the README: a Redis, and a worker in its own process."""
+    # Read by the application, and by the worker.
+    monkeypatch.setenv("RQ_REDIS_URL", os.environ["TEST_REDIS_URL"])
+    client = TestApp(examples("jobs"))
+    url = start(client).location
+    client.get(url).mustcontain("queued")
+
+    rq = Path(sys.executable).with_name("rq")
+    worker = subprocess.Popen(
+        [rq, "worker", "--burst"], cwd=tmp_path / "examples")
+    try:
+        seen = set()
+        deadline = time.monotonic() + 30
+        while (page := client.get(url)).html.find("meta"):
+            assert worker.poll() in (None, 0), "The worker crashed."
+            assert time.monotonic() < deadline, page.text
+            seen.add(page.html.find("strong").text)
+            time.sleep(0.2)
+        assert "started" in seen
+        page.mustcontain("finished", "Result: [")
+        assert worker.wait(timeout=10) == 0
+    finally:
+        worker.kill()
+        worker.wait()
