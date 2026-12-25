@@ -95,6 +95,18 @@ def test_register_twice(client):
     register(client).mustcontain("Email already in use.")
 
 
+def test_forms_need_their_token(client):
+    form = client.get("/register").form
+    form["csrf_token"] = "altered"
+    form["name"] = "Bob"
+    response = form.submit("login")
+    response.mustcontain("This form has expired")
+    assert response.form["name"].value == "Bob"
+
+    register(client)
+    login(client).follow().mustcontain("Logged in.")
+
+
 def test_logout(user):
     user.get("/logout", status=303)
     assert user.get("/", status=303).location == "/login"

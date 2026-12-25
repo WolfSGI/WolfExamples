@@ -16,6 +16,7 @@ from html_resources.resources import JSResource, CSSResource
 from html_resources.store import Filestore, Repository
 from wolf.rendering.templates import Templates
 from wolf.rendering.ui import UI
+from wolf_form import TOTPCSRF
 from wolf_sql import SQLDatabase
 
 from . import register, login, views, actions, ui, folder, document, db, models  # noqa
@@ -128,6 +129,7 @@ app.use(
         },
         user_key="user"
     ),
+    TOTPCSRF(secret="secret"),
     Flash()
 )
 
