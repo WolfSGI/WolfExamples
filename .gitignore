@@ -105,3 +105,17 @@ ENV/
 .vscode/
 .idea/
 *~
+
+# Emacs auto-saves and locks
+\#*\#
+.\#*
+
+# Data written by the examples, next to their code
+/*/database.db
+/*/example.fs*
+/*/sessions/
+/*/test.mail/
+/fileupload/uploads/
+
+# rebar3
+/_build/
