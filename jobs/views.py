@@ -6,7 +6,7 @@ from kettu.exceptions import HTTPError
 from wolf.resolvers import Params
 from wolf.resolvers.routing import Router
 from wolf.app.decorators import ondemand
-from wolf.app.render import html, renderer
+from wolf.rendering import html, renderer
 from wolf.app.request import Request
 from wolf.app.response import Response
 from wolf.rendering.templates import Templates

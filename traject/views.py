@@ -8,7 +8,7 @@ from sqlmodel import Session as SQLSession, select
 from wolf.resolvers.traject import ViewRegistry
 from wolf.app import Application
 from wolf.app.decorators import ondemand
-from wolf.app.render import html, renderer
+from wolf.rendering import html, renderer
 from wolf.app.response import Response
 from wolf_form import Form, trigger
 

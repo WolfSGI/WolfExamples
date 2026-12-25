@@ -4,7 +4,7 @@ from wolf.resolvers.routing import RouteResolver
 from wolf.app import Application
 from ZODB.FileStorage import FileStorage
 from ZODB import Connection, DB
-from wolf.app.render import html
+from wolf.rendering import html
 from . import middleware
 
 

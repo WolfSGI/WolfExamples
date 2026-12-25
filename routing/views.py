@@ -3,7 +3,7 @@ from kettu.headers import Query
 from authsources.identity import User
 from wolf.resolvers.routing import Router
 from wolf.app.decorators import ondemand
-from wolf.app.render import html, json, renderer
+from wolf.rendering import html, json, renderer
 from wolf.app.services.post import Mailman
 from wolf.app import Application
 from wolf.app.request import Request

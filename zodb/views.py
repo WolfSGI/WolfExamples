@@ -4,7 +4,7 @@ from authsources.authenticator import Authenticator
 from kettu.exceptions import HTTPError
 from wolf.resolvers import Located
 from wolf.resolvers.traject import ViewRegistry
-from wolf.app.render import html, renderer
+from wolf.rendering import html, renderer
 from wolf.app.services.flash import SessionMessages
 from wolf.app.response import Response
 from wolf_form import Form, trigger

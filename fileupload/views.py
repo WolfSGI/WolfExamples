@@ -6,7 +6,7 @@ from html_resources.resources import JSResource, CSSResource
 from wolf.resolvers import Params
 from wolf.resolvers.routing import Router, APIView
 from wolf.app import Application
-from wolf.app.render import html, json, renderer
+from wolf.rendering import html, json, renderer
 from wolf.app.request import Request
 from wolf.app.response import Response
 from wolf.rendering.templates import Templates
