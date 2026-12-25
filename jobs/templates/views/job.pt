@@ -1,0 +1,15 @@
+<html>
+  <head>
+    <title>Job: ${status}</title>
+    <meta tal:condition="pending" http-equiv="refresh" content="1" />
+  </head>
+  <body>
+    <h1>Job ${job.id}</h1>
+    <p>Status: <strong>${status}</strong></p>
+    <p tal:condition="status == 'queued'">
+      Nothing happens? Check that a worker is running.
+    </p>
+    <p tal:condition="status == 'finished'">Result: ${result}</p>
+    <p><a href="${request.application_uri}/">Start another job</a></p>
+  </body>
+</html>

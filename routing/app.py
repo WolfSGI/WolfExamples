@@ -3,8 +3,6 @@ import vernacular
 import http_session_file
 
 import structlog
-from redis import Redis
-from rq import Queue
 
 from wolf.app import Application
 from wolf.app.middlewares import HTTPSession, NoAnonymous
@@ -91,7 +89,7 @@ app.use(
         subslots=ui.subslots,
         layouts=ui.layouts,
         templates=Templates('templates'),
-        resources={
+        resources=[
             CSSResource(
                 "/bootstrap@5.0.2/dist/css/bootstrap.min.css",
                 root="https://cdn.jsdelivr.net/npm",
@@ -117,7 +115,7 @@ app.use(
                 integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=",  # noqa
                 crossorigin="anonymous"
             )
-        }
+        ]
     ),
     SQLDatabase(
         url=f"sqlite:///{HERE / 'database.db'}",
@@ -141,11 +139,6 @@ app.resolver.router |= (
     document.routes
 )
 app.services.register_value(actions.Actions, actions.actions)
-
-
-# Jobs queue
-q = Queue(connection=Redis())
-app.services.register_value(Queue, q)
 
 
 #### Example of lifecycle events

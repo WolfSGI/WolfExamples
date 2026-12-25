@@ -46,6 +46,13 @@ def upload(host: str="0.0.0.0", port: int=8000):
 
 
 @cli
+def jobs(host: str="0.0.0.0", port: int=8000):
+    from jobs.app import app
+    app.events.lifecycle.on_init.send('startup')
+    serve(app, listen=f"{host}:{port}")
+
+
+@cli
 def websockets(host: str="0.0.0.0", port: int=8000):
     from ws.app import app, websocket_runner
     app.events.lifecycle.on_init.send('startup')
@@ -63,6 +70,7 @@ def all(host: str="0.0.0.0", port: int=8000):
     from gql.app import app as graphql_app
     from zodb.app import app as zodb_app
     from traject.app import app as traject_app
+    from jobs.app import app as jobs_app
 
     app = Mapping({
         "/routing": routing_app,
@@ -70,6 +78,7 @@ def all(host: str="0.0.0.0", port: int=8000):
         "/graphql": graphql_app,
         "/traject": traject_app,
         "zodb": zodb_app,
+        "/jobs": jobs_app,
     })
 
     for subapp in app.values():

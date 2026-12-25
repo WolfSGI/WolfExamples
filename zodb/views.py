@@ -80,7 +80,7 @@ class Login(Form):
 
 
 @views.register(models.ApplicationRoot, '/logout')
-def logout(request):
+def logout(request, *, context: object):
     authenticator = request.get(Authenticator)
     authenticator.forget(request)
     flash = request.get(SessionMessages)

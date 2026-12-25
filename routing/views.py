@@ -1,15 +1,12 @@
 from autorouting.matchers import Matcher
 from kettu.headers import Query
-from rq import Queue
 from wolf.abc.identity import User
 from wolf.abc.resolvers.routing import Router
 from wolf.app.decorators import ondemand
 from wolf.app.render import html, json, renderer
-from wolf.app.services.flash import SessionMessages
 from wolf.app.services.post import Mailman
 from wolf.app import Application
 from wolf.app.request import Request
-from wolf.app.response import Response
 
 
 class ContentTypeMatcher(Matcher):
@@ -33,14 +30,6 @@ def index(request):
         'user': request.get(User),
         'path_for': application.resolver.router.path_for
     }
-
-
-@routes.register('/test/job')
-@ondemand
-def task_queue(request: Request, queue: Queue, flash: SessionMessages):
-    queue.enqueue(print, 'this was queued')
-    flash.add('Job was enqueued.', type="info")
-    return Response.redirect(request.application_uri)
 
 
 @routes.register('/test/ondemand')

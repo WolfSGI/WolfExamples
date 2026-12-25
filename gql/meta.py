@@ -35,7 +35,7 @@ class GraphQLView(
         return sub_response.to_json(200, response_data)
 
     def render_graphql_ide(self, request: Request) -> Response:
-        return Response(200, self.graphql_ide_html)
+        return Response.html(200, self.graphql_ide_html)
 
     def __call__(self, request) -> Response:
         try:

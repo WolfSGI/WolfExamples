@@ -9,7 +9,9 @@ class WolfHTTPRequestAdapter(SyncHTTPRequestAdapter):
 
     @property
     def query_params(self):
-        return self.request.query
+        # The first value of each parameter.
+        query = self.request.query
+        return {name: query.get(name) for name in query}
 
     @property
     def path_params(self):
@@ -25,7 +27,12 @@ class WolfHTTPRequestAdapter(SyncHTTPRequestAdapter):
 
     @property
     def headers(self):
-        return self.request.environ
+        # The names are in lower case, without the prefix of the WSGI environ.
+        return {
+            name.removeprefix('HTTP_').replace('_', '-').lower(): value
+            for name, value in self.request.environ.items()
+            if name.startswith('HTTP_') or name == 'CONTENT_TYPE'
+        }
 
     @property
     def post_data(self):

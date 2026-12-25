@@ -1,0 +1,12 @@
+<html>
+  <head>
+    <title>Background jobs</title>
+  </head>
+  <body>
+    <h1>Background jobs</h1>
+    <form method="POST" action="${request.application_uri}/jobs">
+      <p>Rolling five dice takes five seconds. A worker does it.</p>
+      <button type="submit">Roll the dice</button>
+    </form>
+  </body>
+</html>

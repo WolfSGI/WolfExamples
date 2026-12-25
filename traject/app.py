@@ -74,7 +74,7 @@ app.use(
         subslots=ui.subslots,
         layouts=ui.layouts,
         templates=Templates('templates'),
-        resources={
+        resources=[
             CSSResource(
                 "/bootstrap@5.0.2/dist/css/bootstrap.min.css",
                 root="https://cdn.jsdelivr.net/npm",
@@ -100,7 +100,7 @@ app.use(
                 integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=",  # noqa
                 crossorigin="anonymous"
             )
-        }
+        ]
     )
 )
 
