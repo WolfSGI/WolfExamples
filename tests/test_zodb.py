@@ -92,7 +92,7 @@ def call(client):
 
     def call(handler):
         request = Request(EnvironBuilder.blank("/").environ)
-        with request(client.app.services):
+        with request.open(client.app.services):
             return TransactionMiddleware()(handler)(request)
     return call
 

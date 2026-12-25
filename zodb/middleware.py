@@ -29,10 +29,10 @@ class TransactionMiddleware:
         @wraps(handler)
         def middleware(request: Request, *args, **kwargs) -> Response:
             manager = self.factory()
-            request.context.register_local_value(TransactionManager, manager)
+            request.services.register_local_value(TransactionManager, manager)
 
             txn = manager.begin()
-            request.context.register_local_value(Transaction, txn)
+            request.services.register_local_value(Transaction, txn)
             try:
                 response = handler(request, *args, **kwargs)
                 if txn.isDoomed():
