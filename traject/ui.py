@@ -16,7 +16,7 @@ subslots = SubSlotRegistry()
 @renderer(template='layout', layout_name=None)
 def default_layout(
         request: Request, view: Any, context: Any, name: str, content: str):
-    return {'content': content, 'view': view, 'context': context}
+    return {'content': content}
 
 
 @slots.register(..., name='above_content')
@@ -26,7 +26,10 @@ class AboveContent:
     def __call__(
             self, request: Request, view: Any, context: Any, *, items):
         return {
-            'items': [item(request, self, view, context) for item in items]
+            'items': [
+                item(request, manager=self, view=view, context=context)
+                for item in items
+            ]
         }
 
 
@@ -54,8 +57,5 @@ def breadcrumbs(
             node = None
 
     return {
-        'crumbs': parents,
-        'view': view,
-        'context': context,
-        'manager': manager
+        'crumbs': parents
     }

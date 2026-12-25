@@ -22,7 +22,7 @@ def default_layout(
         context: Any,
         name: str,
         content: str):
-    return {'content': content, 'view': view, 'context': context}
+    return {'content': content}
 
 
 @slots.register(..., name='actions')
@@ -36,10 +36,7 @@ def actions(request: Request, view: Any, context: Any, *, items):
             result = action(request, view, context)
             evaluated.append((action.__metadata__, result))
     return {
-        "actions": evaluated,
-        'view': view,
-        'context': context,
-        'manager': actions
+        "actions": evaluated
     }
 
 
@@ -54,8 +51,10 @@ class AboveContent:
                  *,
                  items):
         return {
-            'items': [item(request, self, view, context) for item in items],
-            'view': view, 'context': context, 'manager': self
+            'items': [
+                item(request, manager=self, view=view, context=context)
+                for item in items
+            ]
         }
 
 
@@ -65,10 +64,7 @@ def messages(
         request: Request, manager: AboveContent, view: Any, context: Any):
     flash = request.get(SessionMessages)
     return {
-        'messages': list(flash),
-        'view': view,
-        'context': context,
-        'manager': manager
+        'messages': list(flash)
     }
 
 
