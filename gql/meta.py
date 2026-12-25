@@ -32,10 +32,10 @@ class GraphQLView(
         response_data: GraphQLHTTPResponse | list[GraphQLHTTPResponse],
         sub_response: type[Response],
     ) -> Response:
-        return sub_response.to_json(200, response_data)
+        return sub_response.json(response_data)
 
     def render_graphql_ide(self, request: Request) -> Response:
-        return Response.html(200, self.graphql_ide_html)
+        return Response.html(self.graphql_ide_html)
 
     def __call__(self, request) -> Response:
         try:
