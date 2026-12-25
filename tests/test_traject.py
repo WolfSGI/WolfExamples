@@ -89,8 +89,7 @@ def test_edit_document(client):
 
 def test_edit_document_under_a_prefix(examples):
     # As `example.py all` does. The redirection stays in the application.
-    client = TestApp(
-        Mapping({"/traject": examples("traject")}), lint=False)
+    client = TestApp(Mapping({"/traject": examples("traject")}))
     form = client.get("/traject/create_folder").form
     form["name"] = "Movies"
     form.submit("save").follow().click("Movies").mustcontain("Folder: 1")

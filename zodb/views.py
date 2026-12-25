@@ -1,6 +1,7 @@
 import colander
 import deform
 from authsources.authenticator import Authenticator
+from kettu.exceptions import HTTPError
 from wolf.abc.resolvers.routing import Router
 from wolf.abc.resolvers.traject import ViewRegistry
 from wolf.app.render import html, renderer
@@ -37,7 +38,7 @@ def failure(request, *, context: object):
 
 @views.register(object, '/fail2', name="fail2")
 def failure2(request, *, context: object):
-    return request.response_cls(400)
+    raise HTTPError(400)
 
 
 

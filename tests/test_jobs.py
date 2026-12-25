@@ -14,7 +14,7 @@ def app(examples, monkeypatch):
 
 @pytest.fixture
 def client(app):
-    return TestApp(app, lint=False)
+    return TestApp(app)
 
 
 @pytest.fixture

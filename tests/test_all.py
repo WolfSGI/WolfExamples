@@ -8,7 +8,7 @@ PACKAGES = ("routing", "fileupload", "gql", "traject", "zodb", "jobs")
 
 def test_all(examples, monkeypatch):
     monkeypatch.setenv("RQ_REDIS_URL", "redis://localhost:1")
-    client = TestApp(examples("all", *PACKAGES), lint=False)
+    client = TestApp(examples("all", *PACKAGES))
     client.get("/", status=404)
 
     for path in ("/upload", "/graphql/authors", "/traject", "/jobs"):

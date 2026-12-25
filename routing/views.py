@@ -72,7 +72,7 @@ def some_pipe(handler):
     def some_filter(request):
         query = request.get(Query)
         if query.get('die'):
-            return request.response_cls(200, body='ouch, I died')
+            return request.response_cls.html(body='ouch, I died')
         return handler(request)
     return some_filter
 

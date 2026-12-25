@@ -55,6 +55,4 @@ def examples(tmp_path, monkeypatch):
 @pytest.fixture
 def client(examples, request):
     """A browser on the example that the module tests: see `EXAMPLE`."""
-    # Without `lint`: it refuses the redirections of wolf, whose body has no
-    # content type.
-    return TestApp(examples(*request.module.EXAMPLE), lint=False)
+    return TestApp(examples(*request.module.EXAMPLE))
