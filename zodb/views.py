@@ -2,7 +2,7 @@ import colander
 import deform
 from authsources.authenticator import Authenticator
 from kettu.exceptions import HTTPError
-from wolf.abc.resolvers.routing import Router
+from wolf.abc.resolvers import Located
 from wolf.abc.resolvers.traject import ViewRegistry
 from wolf.app.render import html, renderer
 from wolf.app.services.flash import SessionMessages
@@ -21,7 +21,12 @@ views = ViewRegistry()
 @renderer(template="views/folder")
 def folder_index(request, *, context: object):
     return {
-        "folder": context
+        "folder": context,
+        # Located: their URL can be asked for.
+        "children": [
+            Located(child, parent=context, path=f"/{name}", id=name)
+            for name, child in context.items()
+        ]
     }
 
 

@@ -49,7 +49,10 @@ def test_browse(user):
     page.mustcontain("Folder: Root")
     page = page.click("^\\s*folder\\s*$")
     page.mustcontain("Folder: folder")
-    page.click("doc1").mustcontain("This is document whatever")
+    page = page.click("doc1")
+    page.mustcontain("This is document whatever")
+    # With the breadcrumbs.
+    page.click("^folder$").mustcontain("Folder: folder")
 
 
 def test_local_permissions(user):

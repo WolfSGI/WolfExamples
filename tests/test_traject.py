@@ -67,6 +67,8 @@ def test_view_depends_on_the_type(client, type, text):
     create_document(client, type)
     page = client.get("/folders/1").click("A document")
     page.mustcontain(text)
+    # With the breadcrumbs.
+    page.click("^Movies$").mustcontain("Folder: 1, Movies")
 
 
 def test_edit_document(client):

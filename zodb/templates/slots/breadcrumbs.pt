@@ -6,7 +6,7 @@
           tal:condition="repeat[('path', 'crumb')].end">${crumb.__id__}</li>
       <li class="breadcrumb-item"
           tal:condition="not repeat[('path', 'crumb')].end">
-        <a href="${request.application_uri + path}">${crumb.__id__}</a>
+        <a href="${request.url_for(crumb, 'view')}">${crumb.__id__}</a>
       </li>
     </tal:crumbs>
   </ol>
