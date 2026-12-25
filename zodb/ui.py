@@ -2,7 +2,7 @@ from typing import Any
 from collections import deque
 from wolf.app.request import Request
 from wolf.app.render import renderer
-from wolf.abc.identity import User, anonymous
+from authsources.identity import User
 from wolf.app.services.flash import SessionMessages
 from wolf.rendering.ui import SlotRegistry, LayoutRegistry, SubSlotRegistry
 from wolf.app.decorators import ondemand

@@ -1,7 +1,7 @@
 import deform
 import jsonschema_colander.types
 from sqlmodel import Session
-from wolf.abc.identity import User
+from authsources.identity import User
 from wolf.abc.resolvers import Params
 from wolf.abc.resolvers.routing import Router
 from wolf.app.render import html, renderer

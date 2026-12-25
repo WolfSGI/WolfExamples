@@ -3,7 +3,6 @@ from persistent import Persistent
 from persistent.mapping import PersistentMapping
 from BTrees.OOBTree import TreeSet
 from wolf.abc.resolvers.consumers import base_consumers, BaseConsumer, NOT_FOUND
-from wolf.abc.identity import User, anonymous
 
 
 class Permissions(set):

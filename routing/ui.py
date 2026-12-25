@@ -4,7 +4,7 @@ from wolf.app.render import renderer
 from wolf.app.decorators import ondemand
 from wolf.app.request import Request
 from wolf.app.services.flash import SessionMessages
-from wolf.abc.identity import User, anonymous
+from authsources.identity import User
 from .actions import Actions
 from .login import Login
 

@@ -1,7 +1,7 @@
 from typing import Any, NamedTuple
 from prejudice.errors import ConstraintError
 from wolf.app.request import Request
-from wolf.abc.identity import User, anonymous
+from authsources.identity import User
 from signature_registries import TypedRegistry
 
 
