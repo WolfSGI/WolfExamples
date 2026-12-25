@@ -13,13 +13,6 @@
 
   <h2>${folder.name}</h2>
 
-  <div>
-    <a href="${request.url_for('document_create', folder_id=folder.id)}">
-      <i class="bi-file-plus"></i>
-      Add new document
-    </a>
-  </div>
-
   <section class="container" tal:condition="not folder.documents">
     This folder doesn't have any documents yet.
   </section>

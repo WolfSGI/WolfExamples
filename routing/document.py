@@ -8,6 +8,8 @@ from wolf.rendering import html, renderer
 from wolf.app.services.flash import SessionMessages
 from wolf.app.response import Response
 from wolf_form import Form, trigger
+from permissions import requires
+from .folder import edit_folder, with_folder
 from .models import Document
 
 
@@ -23,7 +25,9 @@ document_schema = jsonschema_colander.types.Object.from_json(
 )
 
 
-@routes.register('/folders/{folder_id}/new', name="document_create")
+@routes.register(
+    '/folders/{folder_id}/new', name="document_create",
+    pipeline=(with_folder, requires(edit_folder)))
 class CreateDocument(Form):
 
     def get_schema(self, request, *, context=None):
@@ -37,12 +41,11 @@ class CreateDocument(Form):
         appstruct = form.validate(data)
 
         sqlsession = request.get(Session)
-        params = request.get(Params)
         user = request.get(User)
         sqlsession.add(
             Document(
                 author_id=user.id,
-                folder_id=params['folder_id'],
+                folder_id=context.id,
                 **appstruct
             )
         )

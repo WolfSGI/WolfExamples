@@ -6,6 +6,7 @@ from html_resources.store import Filestore, Repository
 from wolf.app import Application
 from wolf.app.middlewares import HTTPSession
 from wolf.resolvers.traject import TrajectResolver
+from wolf.app.services.auth import SessionAuthenticator
 from wolf.app.services.flash import Flash
 from wolf.app.services.post import PostOffice
 from wolf.app.services.resources import ResourceManager
@@ -14,7 +15,8 @@ from wolf.rendering.ui import UI
 from wolf_jwt import JWTService
 from wolf_sql import SQLDatabase
 
-from . import models, ui, views, store, factories, resources  # noqa
+from . import (  # noqa
+    actions, factories, login, models, resources, store, ui, users, views)
 
 
 logger = structlog.get_logger("example.traject")
@@ -36,7 +38,7 @@ libraries.add(resources.my_lib)
 app = Application(
     resolver=TrajectResolver(
         contexts=factories.registry,
-        views=views.registry
+        views=views.registry | login.registry
     ),
     middlewares=[
         HTTPSession(
@@ -53,6 +55,7 @@ app = Application(
 )
 
 app.services.register_value(store.Stores, store.stores)
+app.services.register_value(actions.Actions, actions.actions)
 
 
 app.use(
@@ -67,6 +70,10 @@ app.use(
     SQLDatabase(
         url=f"sqlite:///{HERE / 'database.db'}",
         registries=[models.sql_registry],
+    ),
+    SessionAuthenticator(
+        sources={"users": users.source},
+        user_key="user"
     ),
     Flash(),
     UI(

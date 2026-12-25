@@ -25,6 +25,7 @@ def examples(tmp_path, monkeypatch):
     root = tmp_path / "examples"
     root.mkdir()
     shutil.copy(EXAMPLES / "example.py", root)
+    shutil.copy(EXAMPLES / "permissions.py", root)
     monkeypatch.syspath_prepend(root)
     # Not in the way of the copies: `python -m pytest` adds this one.
     known = set(sys.modules)

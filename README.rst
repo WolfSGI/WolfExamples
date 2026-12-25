@@ -15,6 +15,11 @@ Examples for Wolf (WSGI Framework)
 
 You can now access your application on http://localhost:8000
 
+`routing` and `traject` show how to give permissions to the users: the same rule
+protects a view and hides its link. See `permissions.py`, which they share. In
+`traject`, log in as `ana` to edit the documents of the first type, or as `bob`
+for those of the second one: their password is their name.
+
 The `jobs` example also needs Redis and a worker: see `jobs/README.rst`.
 
 

@@ -12,6 +12,7 @@ from wolf.app.decorators import ondemand
 from wolf.rendering import html, renderer
 from wolf.app.response import Response
 from wolf_form import Form, trigger
+from permissions import requires
 
 from .models import Folder, Document
 from .store import Stores, SchemaKey
@@ -100,7 +101,14 @@ class CreateDocument(Form):
         return Response.redirect(request.application_uri)
 
 
-@registry.register(Document, '/edit', name="edit")
+def edit_document(user, document):
+    """Each user edits some types of documents: see `users.py`."""
+    key = SchemaKey.from_string(document.type)
+    return key.schema in user.data["edits"]
+
+
+@registry.register(
+    Document, '/edit', name="edit", pipeline=(requires(edit_document),))
 class EditDocument(Form):
 
     def get_schema(self, request, *, context=None):

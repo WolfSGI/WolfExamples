@@ -3,6 +3,9 @@ from prejudice.errors import ConstraintError
 from wolf.app.request import Request
 from authsources.identity import User
 from signature_registries import TypedRegistry
+from permissions import allowed
+from .folder import edit_folder
+from .models import Folder
 
 
 class Actions(TypedRegistry):
@@ -24,6 +27,13 @@ def is_not_anonymous(request, view, context):
 def is_anonymous(request, view, context):
     if request.get(User) is not None:
         raise ConstraintError('User is not anonymous.')
+
+
+@actions.register(
+    {"context": Folder}, name='add_document', title='Add new document',
+    conditions=(allowed(edit_folder),))
+def add_document_action(request, view, context):
+    return request.url_for('document_create', folder_id=context.id)
 
 
 @actions.register(

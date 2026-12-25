@@ -7,6 +7,10 @@ EMAIL = "bob@example.com"
 PASSWORD = "secret"
 
 
+def menu(page):
+    return [link.text.strip() for link in page.html.select("nav.navbar a")]
+
+
 def register(client, **values):
     form = client.get("/register").form
     values = {
@@ -18,9 +22,9 @@ def register(client, **values):
     return form.submit("login")
 
 
-def login(client, password=PASSWORD):
+def login(client, password=PASSWORD, email=EMAIL):
     form = client.get("/login").form
-    form["username"] = EMAIL
+    form["username"] = email
     form["password"] = password
     return form.submit("login")
 
@@ -130,6 +134,38 @@ def test_folders_and_documents(user):
     page.mustcontain(
         "First report", "Some &lt;b&gt;text&lt;/b&gt;.", no="<b>text</b>")
     page.click("Reports").mustcontain("First report")
+
+
+def test_only_the_author_adds_documents(user):
+    form = user.get("/folders/new").form
+    form["name"] = "Reports"
+    form.submit("add")
+    assert menu(user.get("/folders/1")) == [
+        "Add new document", "Logout"]
+    document = user.get("/folders/1/new", status=200).form
+    document["title"] = "First report"
+    document["text"] = "Some text."
+
+    # Someone else sees the folder, without the link.
+    user.get("/logout")
+    register(user, email="ana@example.com")
+    login(user, email="ana@example.com").follow()
+    assert menu(user.get("/folders/1", status=200)) == ["Logout"]
+    user.get("/folders/1/new", status=403)
+    document.submit("add", status=403)
+
+    # `NoAnonymous` leads to the login page before the rule is called.
+    user.get("/logout")
+    response = user.get("/folders/1/new", status=303)
+    assert response.location == "/login"
+
+    login(user).follow()
+    user.get("/folders/1").mustcontain("have any documents yet")
+
+
+def test_unknown_folder(user):
+    user.get("/folders/1", status=404)
+    user.get("/folders/1/new", status=404)
 
 
 def test_folder_validation(user):
