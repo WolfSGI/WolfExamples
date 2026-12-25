@@ -1,4 +1,6 @@
 import pytest
+from webtest import TestApp
+from wolf.app.nodes import Mapping
 
 
 EXAMPLE = ("traject",)
@@ -83,6 +85,27 @@ def test_edit_document(client):
     # What was saved is proposed again.
     form = client.get("/folders/1/documents/1/edit").form
     assert {name: form[name].value for name in values} == values
+
+
+def test_edit_document_under_a_prefix(examples):
+    # As `example.py all` does. The redirection stays in the application.
+    client = TestApp(
+        Mapping({"/traject": examples("traject")}), lint=False)
+    form = client.get("/traject/create_folder").form
+    form["name"] = "Movies"
+    form.submit("save").follow().click("Movies").mustcontain("Folder: 1")
+    form = client.get("/traject/folders/1/create_document").form
+    form["title"] = "A document"
+    form["type"] = "schema2.1.2@reha"
+    form.submit("save")
+
+    form = client.get("/traject/folders/1/documents/1/edit").form
+    for name in ("title", "company", "location", "description"):
+        form[name] = "Bread"
+    response = form.submit("save", status=303)
+    assert response.location == (
+        "http://localhost/traject/folders/1/documents/1")
+    response.follow().mustcontain("I use a schema2")
 
 
 def test_edit_document_validation(client):

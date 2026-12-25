@@ -5,7 +5,6 @@ import jsonschema_colander.types
 from autorouting import matchers
 from hamcrest import equal_to
 from sqlmodel import Session as SQLSession, select
-from wolf.abc.resolvers import URIResolver
 from wolf.abc.resolvers.traject import ViewRegistry
 from wolf.app import Application
 from wolf.app.decorators import ondemand
@@ -27,11 +26,9 @@ def root_index(request, *, context: Application):
     sqlsession = request.get(SQLSession)
     query = select(Folder)
     folders = sqlsession.exec(query).all()
-    resolver = request.get(URIResolver)
     return {
         'context': context,
         'folders': folders,
-        'path_for': resolver.path_for
     }
 
 
@@ -39,14 +36,12 @@ def root_index(request, *, context: Application):
 @html
 @renderer(template='views/folder')
 @ondemand
-def folder_index(
-        resolver: URIResolver, sqlsession: SQLSession, *, context: Folder):
+def folder_index(sqlsession: SQLSession, *, context: Folder):
     query = select(Document).filter(Document.folder_id == context.id)
     documents = sqlsession.exec(query).all()
     return {
         'context': context,
         'documents': documents,
-        'path_for': resolver.path_for
     }
 
 
@@ -118,11 +113,10 @@ class EditDocument(Form):
     @trigger(name='save', title='Update document')
     def save(self, request, data, *, context):
         form = self.get_form(request, context=context)
-        resolver = request.get(URIResolver)
         appstruct = form.validate(data)
         context.content = appstruct
-        uri = resolver.path_for(context, 'view')
-        return request.response_cls.redirect(uri)
+        return request.response_cls.redirect(
+            request.url_for(context, 'view'))
 
 
 @registry.register(

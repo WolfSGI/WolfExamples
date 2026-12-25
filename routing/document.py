@@ -6,7 +6,6 @@ from wolf.abc.resolvers import Params
 from wolf.abc.resolvers.routing import Router
 from wolf.app.render import html, renderer
 from wolf.app.services.flash import SessionMessages
-from wolf.app import Application
 from wolf_form import Form, trigger
 from .models import Document
 
@@ -56,11 +55,9 @@ class CreateDocument(Form):
 @html
 @renderer(template='views/document')
 def document_view(request):
-    application = request.get(Application)
     sqlsession = request.get(Session)
     params = request.get(Params)
     document = sqlsession.get(Document, params['document_id'])
     return {
         "document": document,
-        'path_for': application.resolver.path_for
     }

@@ -25,10 +25,8 @@ routes = Router()
 @html
 @renderer(template='views/index')
 def index(request):
-    application = request.get(Application)
     return {
         'user': request.get(User),
-        'path_for': application.resolver.router.path_for
     }
 
 

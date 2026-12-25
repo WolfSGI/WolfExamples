@@ -30,8 +30,7 @@ def index(request: Request):
 @ondemand
 def start(request: Request, queue: Queue):
     job = queue.enqueue(roll_dice, 5)
-    path = router.path_for('job', job_id=job.id)
-    return Response.redirect(request.application_uri + path)
+    return Response.redirect(request.url_for('job', job_id=job.id))
 
 
 @router.register('/jobs/{job_id}', name='job')
