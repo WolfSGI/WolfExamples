@@ -78,7 +78,8 @@ class AuthorMutation:
             age=age
         )
         sqlsession.add(author)
-        sqlsession.commit()
+        # wolf_sql commits the SQL session once the request has succeeded.
+        sqlsession.flush()
         sqlsession.refresh(author)
         return Person.from_instance(author)
 
@@ -119,6 +120,7 @@ class DocumentMutation:
             category=category
         )
         sqlsession.add(document)
-        sqlsession.commit()
+        # wolf_sql commits the SQL session once the request has succeeded.
+        sqlsession.flush()
         sqlsession.refresh(document)
         return Document.from_instance(document)
