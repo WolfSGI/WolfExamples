@@ -1,5 +1,6 @@
 ZODB
 colander
+granian
 http_session_file >= 0.3.1
 minicli
 pydantic
@@ -8,7 +9,6 @@ redis == 5.1.1
 rq
 sqlmodel
 transaction
-waitress
 websockets
 strawberry-graphql
 sfdb == 0.1.0

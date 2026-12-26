@@ -37,8 +37,10 @@ def examples(tmp_path, monkeypatch):
 
         served = []
         example = import_module("example")
+        # granian calls the function too, in the process that it starts.
         monkeypatch.setattr(
-            example, "serve", lambda app, listen: served.append(app))
+            example, "serve",
+            lambda create, host, port: served.append(create()))
         getattr(example, command)()
         app, = served
         return app
