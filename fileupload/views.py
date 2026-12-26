@@ -72,7 +72,7 @@ class Index(APIView):
         metadata.update({
             "field": field,
             "filename": fileobj.filename,
-            "content_type": fileobj.content_type.decode("utf-8")
+            "content_type": fileobj.content_type
         })
         uid = uploader.upload(fileobj, **metadata)
         return Response(200, body=uid, headers={
